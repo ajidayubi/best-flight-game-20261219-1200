@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwing Post — a dawn mail flight</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #1d2c44;
+    font-family: Georgia, "Times New Roman", serif; }
+  #sky { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+  .screen { position: fixed; inset: 0; display: flex; align-items: center;
+    justify-content: center; pointer-events: none; }
+  .hidden { display: none !important; }
+  .card { pointer-events: auto; max-width: 760px; width: min(92vw, 760px);
+    background: linear-gradient(165deg, rgba(43,28,18,.94), rgba(28,18,11,.96));
+    border: 2px solid #c9974f; border-radius: 18px; padding: 30px 38px 26px;
+    color: #f6e8c8; box-shadow: 0 24px 70px rgba(0,0,0,.55); text-align: center; }
+  .eyebrow { letter-spacing: .34em; font-size: 12px; color: #ffb84d;
+    text-transform: uppercase; margin-bottom: 8px; }
+  h1 { font-size: 56px; line-height: 1.02; color: #fff3d0; font-weight: 700;
+    text-shadow: 0 3px 0 rgba(163,50,36,.55); }
+  h1 .wing { color: #ff7a4d; }
+  .tagline { margin: 12px auto 4px; font-size: 17.5px; line-height: 1.45;
+    color: #ecd9ae; max-width: 620px; }
+  .missions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin: 20px 0 14px; }
+  .mission { text-align: left; background: rgba(246,232,200,.07);
+    border: 1.6px solid rgba(201,151,79,.65); border-radius: 13px;
+    padding: 14px 15px 12px; color: #f6e8c8; cursor: pointer;
+    font-family: inherit; transition: transform .12s, background .12s, border-color .12s; }
+  .mission:hover, .mission:focus-visible { background: rgba(255,184,77,.16);
+    border-color: #ffb84d; transform: translateY(-2px); outline: none; }
+  .mission b { display: block; font-size: 16.5px; color: #fff3d0; margin-bottom: 6px; }
+  .mission span { font-size: 13.5px; line-height: 1.42; color: #e2cd9e; }
+  .mission .fly { display: block; margin-top: 10px; color: #ffb84d;
+    font-weight: 700; font-size: 13px; letter-spacing: .12em; }
+  .controls { font-size: 13.5px; color: #cdb384; line-height: 1.65; }
+  .controls b { color: #fff3d0; background: rgba(246,232,200,.12);
+    border: 1px solid rgba(201,151,79,.5); border-bottom-width: 2.4px;
+    border-radius: 5px; padding: 0 6px; font-size: 12.5px; }
+  .stamp { display: inline-block; border: 3.4px double #ff5a3c; color: #ff7a5c;
+    border-radius: 10px; padding: 8px 22px; font-size: 27px; font-weight: 700;
+    letter-spacing: .1em; transform: rotate(-2.4deg); margin-bottom: 14px;
+    background: rgba(255,90,60,.08); }
+  #resultNote { font-size: 16.5px; color: #ecd9ae; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  td { padding: 7px 10px; border-bottom: 1px solid rgba(201,151,79,.3);
+    text-align: left; color: #ecd9ae; }
+  td.pts { text-align: right; font-weight: 700; color: #fff3d0; }
+  tr.total td { border-bottom: none; border-top: 2px solid #c9974f;
+    font-size: 19px; letter-spacing: .14em; color: #ffb84d; }
+  .row { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
+  .btn { font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+    border-radius: 11px; padding: 12px 26px; border: 1.8px solid #c9974f;
+    background: #a83224; color: #fff3d0; letter-spacing: .04em; }
+  .btn:hover { background: #c33d2a; }
+  .btn.ghost { background: transparent; color: #ecd9ae; }
+  .btn.ghost:hover { background: rgba(246,232,200,.1); }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<div class="screen" id="titleScreen">
+  <div class="card">
+    <div class="eyebrow">Lantern Isle Postal Service · Est. Dawn</div>
+    <h1>EMBER<span class="wing">WING</span> POST</h1>
+    <p class="tagline">Fly the little red biplane through the golden postal rings
+      over a waking archipelago — past Brine Town, around the lighthouse, under
+      the snow peak — then put her down on Lantern Isle. Mind your fuel, your
+      stall speed and the crosswind.</p>
+    <div class="missions">
+      <button class="mission" data-mission="0">
+        <b>1 · The Dawn Post</b>
+        <span>Thread all six rings and land. Full tank, kind wind — learn her manners.</span>
+        <span class="fly">TAKE OFF →</span>
+      </button>
+      <button class="mission" data-mission="1">
+        <b>2 · Express to Lantern Isle</b>
+        <span>Beat par on half a tank. Throttle discipline is everything.</span>
+        <span class="fly">TAKE OFF →</span>
+      </button>
+      <button class="mission" data-mission="2">
+        <b>3 · Storm Return</b>
+        <span>A hurt airframe and a rude crosswind. Hard turns cost structure. Get her home.</span>
+        <span class="fly">TAKE OFF →</span>
+      </button>
+    </div>
+    <p class="controls">
+      <b>←</b><b>→</b> bank &nbsp; <b>↓</b> pull up &nbsp; <b>↑</b> push down &nbsp;
+      <b>Shift</b>/<b>Ctrl</b> or wheel: throttle &nbsp; hold mouse to steer<br>
+      <b>C</b> cockpit / chase &nbsp; <b>G</b> gear &nbsp; <b>F</b> flaps &nbsp;
+      <b>M</b> sound &nbsp; <b>R</b> restart sortie
+    </p>
+  </div>
+</div>
+
+<div class="screen hidden" id="resultScreen">
+  <div class="card">
+    <div class="eyebrow">Sortie Report</div>
+    <div class="stamp" id="resultStamp">DELIVERED</div>
+    <p id="resultNote"></p>
+    <table id="resultRows"></table>
+    <div class="row">
+      <button class="btn" id="flyAgain">Fly it again</button>
+      <button class="btn ghost" id="toTitle">Choose another sortie</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
